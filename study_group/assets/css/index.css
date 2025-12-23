@@ -1,0 +1,218 @@
+/* =====================
+   GLOBAL
+===================== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #7a9eaf, #a5b1b7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================
+   MAIN GLASS CONTAINER
+===================== */
+.container-box {
+  width: 90%;
+  max-width: 800px;
+  min-height: 520px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(14px);
+  border-radius: 26px;
+  padding: 45px;
+  display: flex;
+  gap: 40px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+}
+
+/* =====================
+   LEFT SECTION
+===================== */
+.left {
+  width: 55%;
+  color: #1b1a1a;
+  align-items: center;
+}
+
+.left h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.left p {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+/* =====================
+   FEATURE ITEMS
+===================== */
+.feature {
+  display: flex;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.icon-box {
+  width: 46px;
+  height: 46px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+  font-size: 18px;
+}
+
+.feature p {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+/* =====================
+   RIGHT AUTH CARD
+===================== */
+.auth-form {
+  width: 45%;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 35px !important;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.18);
+}
+
+/* =====================
+   HEADINGS
+===================== */
+.auth-form h4 {
+  font-weight: 600;
+  text-align: center;
+}
+
+.auth-form p {
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* =====================
+   INPUTS
+===================== */
+.form-floating > .form-control {
+  border-radius: 14px;
+  border: none;
+  background: #eef4ff;
+}
+
+.form-floating > label {
+  color: #666;
+}
+
+.form-control:focus {
+  box-shadow: none;
+  background: #eef4ff;
+}
+
+/* =====================
+   BUTTONS
+===================== */
+.btn {
+  border-radius: 16px;
+  padding: 12px;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: #406372;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #406372;
+}
+
+.btn-success {
+  background: #406372;
+  border: none;
+}
+
+.btn-warning {
+  background: #406372;
+  border: none;
+  color: #fff;
+}
+
+/* =====================
+   AUTH TABS (PILLS)
+===================== */
+.auth-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.tab-btn {
+  border: none;
+  background: #eef0ff;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.tab-btn:hover {
+  background: #e0e2ff;
+}
+
+.tab-btn.active {
+  background: #406372;
+  color: white;
+  box-shadow: 0 8px 18px rgba(108, 99, 255, 0.4);
+}
+
+
+a {
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* =====================
+   FOOTER TEXT
+===================== */
+.small {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 900px) {
+  .container-box {
+    flex-direction: column;
+    padding: 30px;
+  }
+
+  .left,
+  .auth-form {
+    width: 100%;
+  }
+
+  .left {
+    text-align: center;
+  }
+
+  .feature {
+    justify-content: center;
+  }
+}

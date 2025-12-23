@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StudyVerse — Dashboard</title>
+
+  <!-- bootstrap + icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <!-- dashboard styles -->
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-wrap d-flex">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar p-3 d-flex flex-column">
+      <div class="brand d-flex align-items-center gap-2 mb-3">
+        <div class="brand-avatar">S</div>
+        <div>
+          <div class="brand-title">StudyVerse</div>
+          <small class="text-white-50" id="sideEmail"></small>
+        </div>
+      </div>
+
+      <nav class="nav flex-column gap-1">
+        <button class="nav-btn active" data-target="page-dashboard" onclick="app.nav(event,'page-dashboard')"><i class="fa-solid fa-house"></i> Dashboard</button>
+        <button class="nav-btn" data-target="page-browse" onclick="app.nav(event,'page-browse')"><i class="fa-solid fa-search"></i> Browse Groups</button>
+        <button class="nav-btn" data-target="page-mygroups" onclick="app.nav(event,'page-mygroups')"><i class="fa-solid fa-users"></i> My Groups</button>
+        <button class="nav-btn" data-target="page-profile" onclick="app.nav(event,'page-profile')"><i class="fa-solid fa-user"></i> Profile</button>
+      </nav>
+
+      <div class="mt-auto">
+        <button class="btn btn-outline-light" onclick="window.location.href='index.html'">Logout</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main flex-grow-1 p-4">
+      <div class="topbar d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h4 id="pageTitle">Dashboard</h4>
+          <small id="pageSub" class="text-muted">Overview & quick actions</small>
+        </div>
+        <div>
+          <button class="btn btn-outline-primary me-2 btn-create" onclick="document.getElementById('createGroupModal').classList.add('show')">Create Group</button>
+          <button class="btn btn-outline-primary me-2 btn-join" onclick="document.getElementById('joinGroupModal').classList.add('show')">Join Group</button>
+
+        </div>
+      </div>
+
+      <!-- pages container -->
+      <div class="pages position-relative">
+
+        <!-- PAGE: DASHBOARD -->
+        <section id="page-dashboard" class="page active">
+          <div class="row g-3">
+            <div class="col-md-3 col-6">
+              <div class="stats-box gradient-1 p-3 text-white rounded-3">
+                <small>Active Groups</small>
+                <h3 id="statGroups">0</h3>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="stats-box gradient-2 p-3 text-white rounded-3">
+                <small>Messages</small>
+                <h3 id="statMessages">0</h3>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="stats-box gradient-3 p-3 text-white rounded-3">
+                <small>Files</small>
+                <h3 id="statFiles">0</h3>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="stats-box gradient-4 p-3 text-white rounded-3">
+                <small>Sessions</small>
+                <h3 id="statSessions">0</h3>
+              </div>
+            </div>
+          </div>
+
+          <h5 class="mt-4">Your Groups</h5>
+          <div id="groupsGrid" class="d-flex flex-wrap gap-3 mt-2"></div>
+          
+    <div class="row g-3 mb-5">
+
+        <div class="col-md-6">
+            <div class="group-cards"
+     onclick="openGroupDetail(
+       'Web Development Basics',
+       'Learn HTML, CSS & JavaScript step by step'
+     )">
+                    <img src="image/bg.jpg">
+                    <div class="p-3">
+                        <h5>Web Development Basics</h5>
+                        <p>Learn HTML, CSS & JavaScript step by step</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+   
+        <div class="col-md-6">
+            <div class="group-cards"
+     onclick="openGroupDetail(
+         'Java Fundamentals',
+         'Understand OOP, classes & methods'
+     )">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+                <div class="p-3">
+                    <h5>Java Fundamentals</h5>
+                    <p>Understand OOP, classes & methods</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+        </section>
+
+        <!-- PAGE: BROWSE -->
+        <section id="page-browse" class="page">
+          <div class="card p-3 mb-3">
+            <div class="d-flex gap-2">
+              <input id="browseSearch" class="form-control" placeholder="Search groups..." oninput="groups.renderBrowse()">
+              <button class="btn btn-primary" onclick="groups.createDemo()">Demo groups</button>
+            </div>
+          </div>
+
+          <div id="browseGrid" class="d-flex flex-wrap gap-3"></div>
+        </section>
+
+        <!-- PAGE: MY GROUPS -->
+        <section id="page-mygroups" class="page">
+          <h5>Groups you joined</h5>
+          <div id="myGroupsGrid" class="d-flex flex-wrap gap-3 mt-2"></div>
+        </section>  
+
+<!-- PAGE: PROFILE -->
+<section id="page-profile" class="page">
+  <div class="container py-4">
+
+    <!-- Profile Card -->
+    <div class="profile-card mx-auto">
+      <h4 class="fw-bold mb-1">Profile Information</h4>
+      <p class="text-muted small mb-4">Update your personal information and profile picture</p>
+
+      <div class="text-center mb-4">
+        <img id="profileImage"
+          src="image/user.png"
+          class="avatar mb-3">
+        <br>
+        <input type="file" id="imageUpload" class="d-none">
+        <button class="btn btn-outline-primary btn-sm" onclick="document.getElementById('imageUpload').click()">Change Picture</button>
+        <p class="text-muted small mt-2">JPG, PNG — Max 2MB</p>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Full Name</label>
+        <input type="text" id="name" class="form-control input-box" placeholder="Your Name">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email</label>
+        <input type="email" id="email" class="form-control input-box" placeholder="yourname@gmail.com">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Bio</label>
+        <textarea id="bio" class="form-control input-box" rows="3"
+          placeholder="Tell something about yourself..."></textarea>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-semibold">Major / Field of Study</label>
+          <input type="text" id="field" class="form-control input-box" placeholder="Computer Science">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-semibold">University</label>
+          <input type="text" id="un" class="form-control input-box" placeholder="Your University">
+        </div>
+      </div>
+
+      <button class="btn btn-primary w-100 btn-save">Save Changes</button>
+    </div>
+
+    <!-- Password Card -->
+    <div class="profile-card mx-auto mt-4">
+      <h4 class="fw-bold mb-1">Change Password</h4>
+      <p class="text-muted small mb-3">Update your password to keep your account secure</p>
+
+      <label class="form-label fw-semibold">Current Password</label>
+      <input type="password" id="oldPassword" class="form-control input-box mb-3"
+        placeholder="Enter current password">
+
+      <label class="form-label fw-semibold">New Password</label>
+      <input type="password" id="newPassword" class="form-control input-box mb-3"
+        placeholder="Enter new password">
+
+      <label class="form-label fw-semibold">Confirm New Password</label>
+      <input type="password" class="form-control input-box mb-4"
+        placeholder="Confirm new password">
+
+      <button class="btn btn-danger w-100 btn-password">Change Password</button>
+    </div>
+
+  </div>
+</section>
+
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Create Group Modal (simple) -->
+  <div id="createGroupModal" class="modal-backdrop" onclick="this.classList.remove('show')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h5>Create Study Group</h5>
+
+       <label class="fw-semibold">Group Name</label>
+            <input class="form-control mb-2" placeholder="e.g., Advanced Physics Group">
+
+            <label class="fw-semibold">Subject</label>
+            <select class="form-select mb-2">
+                <option disabled selected>Select Subject</option>
+                <option>Mathematics</option>
+                <option>Computer Science</option>
+                <option>Physics</option>
+                <option>Biology</option>
+            </select>
+
+            <label class="fw-semibold">Description</label>
+            <textarea class="form-control mb-3" rows="3"></textarea>
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary w-100" onclick="groups.createFromModal()">Create</button>
+        <button class="btn btn-outline-secondary w-100" onclick="document.getElementById('createGroupModal').classList.remove('show')">Cancel</button>
+      </div>
+    </div>
+  </div>
+<!-- Join Group Modal -->
+  <div id="joinGroupModal" class="modal-backdrop" onclick="this.classList.remove('show')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+            <h4 class="fw-bold mb-2">Join Study Group</h4>
+            <button type="button" class="btn btn-close" data-bs-dismiss="modal"></button>
+            
+            <label class="fw-semibold">Group Code</label>
+            <input class="form-control bg-light mb-3" placeholder="e.g., ABC123">
+            <div class="d-flex gap-2">
+
+            <button class="btn btn-dark w-100" onclick="groups.joinGroupModal()">Join Group</button>
+            <button class="btn btn-outline-secondary w-100" onclick="document.getElementById('createGroupModal').classList.remove('show')">Cancel</button>
+
+        </div>
+    </div>
+</div>
+
+  <!-- NEW POST POPUP -->
+<div id="popupPost" class="popup">
+  <div class="popup-card">
+    <h5>New Post</h5>
+    <input class="form-control mb-2" placeholder="Title">
+    <textarea class="form-control mb-3" rows="3" placeholder="Message..."></textarea>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary w-100">Post</button>
+      <button class="btn btn-outline-secondary w-100" onclick="closePost()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE POPUP -->
+<div id="popupSchedule" class="popup">
+  <div class="popup-card">
+    <h5>Add Schedule</h5>
+    <input class="form-control mb-2" placeholder="Topic">
+    <input class="form-control mb-2" type="date">
+    <input class="form-control mb-3" type="time">
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary w-100">Save</button>
+      <button class="btn btn-outline-secondary w-100" onclick="closeSchedule()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- INVITE MEMBER POPUP -->
+<div id="popupInvite" class="popup">
+  <div class="popup-card">
+    <h5>Invite Member</h5>
+    <input class="form-control mb-3" placeholder="Email address...">
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary w-100">Send</button>
+      <button class="btn btn-outline-secondary w-100" onclick="closeInvite()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+  <!-- scripts -->
+  <script src="assets/js/groups.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/demo.js"></script>
+  <script>
+function openGroupDetail(title, description) {
+    // Encode values for URL safety
+    const url = `group.html?title=${encodeURIComponent(title)}&desc=${encodeURIComponent(description)}`;
+    window.location.href = url;
+}
+</script>
+
+
+</body>
+</html>
